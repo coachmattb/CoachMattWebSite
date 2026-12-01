@@ -136,8 +136,8 @@ export default function App() {
       category: 'Team Management',
       tagline: translate('A different approach to live games, seasons, and player stats', 'Nowe podejście do meczów, sezonów i statystyk zawodników'),
       description: translate(
-        'Ditch the clipboards and scattered apps. Courtside Hub brings game planning, practice building, live stat tracking, roster management, and season-long player development into one coach-designed basketball assistant. The app releases on 1 December 2026; Club and communication features arrive in 2027.',
-        'Odstaw schowki i rozproszone aplikacje. Courtside Hub łączy planowanie meczów i treningów, statystyki na żywo, zarządzanie składem oraz całosezonowy rozwój zawodników w jednym asystencie stworzonym przez trenera. Aplikacja zostanie wydana 1 grudnia 2026 r.; funkcje Club i komunikacji pojawią się w 2027 r.'
+        'Ditch the clipboards and scattered apps. Courtside Hub brings game planning, practice building, live stat tracking, roster management, and season-long player development into one coach-designed basketball assistant. Now available on Google Play. Club and communication features arrive in 2027.',
+        'Odstaw schowki i rozproszone aplikacje. Courtside Hub łączy planowanie meczów i treningów, statystyki na żywo, zarządzanie składem oraz całosezonowy rozwój zawodników w jednym asystencie stworzonym przez trenera. Aplikacja jest już dostępna w Google Play. Funkcje Club i komunikacji pojawią się w 2027 r.'
       ),
       features: [
         translate('Interactive playbook, tactical diagrams, and opponent scouting', 'Interaktywny playbook, diagramy taktyczne i analiza przeciwników'),
@@ -156,9 +156,8 @@ export default function App() {
         './public/courtside-hub-live-game.jpg',
         './public/courtside-hub-match-day.jpg'
       ],
-      comingSoon: true,
-      url: '#',
-      metrics: translate('Releasing 1 December 2026', 'Premiera 1 grudnia 2026')
+      url: 'https://play.google.com/store/apps/details?id=com.courtsidestats.app.nwdgxs',
+      metrics: translate('Available on Google Play', 'Dostępna w Google Play')
     }
   ];
 
@@ -376,7 +375,7 @@ export default function App() {
               </div>
               <div>
                 <p className="text-2xl lg:text-3xl font-extrabold text-orange-400 font-heading">{translate('2 Apps', '2 aplikacje')}</p>
-                <p className="text-xs text-slate-400">{translate('1 Available + 1 Coming Soon', '1 dostępna + 1 wkrótce')}</p>
+                <p className="text-xs text-slate-400">{translate('Both available on Google Play', 'Obie dostępne w Google Play')}</p>
               </div>
               <div>
                 <p className="text-2xl lg:text-3xl font-extrabold text-white font-heading">100</p>
@@ -592,11 +591,13 @@ export default function App() {
                   ) : (
                     <a
                       href={app.url}
-                      target={app.id === 'coachboard' ? '_blank' : undefined}
-                      rel={app.id === 'coachboard' ? 'noopener noreferrer' : undefined}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-orange-500/20 flex items-center justify-center gap-2"
                     >
-                      <span>{translate('View App / Download', 'Zobacz aplikację / Pobierz')}</span>
+                      <span>{app.id === 'courtside-hub'
+                        ? translate('Get it on Google Play', 'Pobierz w Google Play')
+                        : translate('View App / Download', 'Zobacz aplikację / Pobierz')}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   )}
@@ -927,11 +928,13 @@ export default function App() {
               ) : (
                 <a
                   href={localizedSelectedApp.url}
-                  target={localizedSelectedApp.id === 'coachboard' ? '_blank' : undefined}
-                  rel={localizedSelectedApp.id === 'coachboard' ? 'noopener noreferrer' : undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-orange-500/25 transition-all flex items-center gap-2"
                 >
-                  <span>{translate('Launch / Download', 'Uruchom / Pobierz')}</span>
+                  <span>{localizedSelectedApp.id === 'courtside-hub'
+                    ? translate('Get it on Google Play', 'Pobierz w Google Play')
+                    : translate('Launch / Download', 'Uruchom / Pobierz')}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
