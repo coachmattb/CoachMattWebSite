@@ -246,7 +246,7 @@
             </div>
             <div>
               <p class="text-2xl lg:text-3xl font-extrabold text-orange-400 font-heading">3 Apps</p>
-              <p class="text-xs text-slate-400">1 Available + 2 Coming Soon</p>
+              <p class="text-xs text-slate-400">2 Available + 1 In Development</p>
             </div>
             <div>
               <p class="text-2xl lg:text-3xl font-extrabold text-white font-heading">100</p>
@@ -288,9 +288,9 @@
     <!-- ABOUT / BIO SECTION -->
     <section id="about" class="py-24 bg-[#0e1422]">
       <div class="max-w-7xl mx-auto px-6">
-        <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
           <!-- Coach Avatar / Graphic -->
-          <div class="lg:col-span-5">
+          <div class="lg:col-span-4">
             <div class="relative max-w-md mx-auto">
               <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-orange-500/30 to-amber-500/0 blur-xl"></div>
               <div class="relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 shadow-2xl">
@@ -304,7 +304,7 @@
           </div>
 
           <!-- Bio Content -->
-          <div class="lg:col-span-7 space-y-6">
+          <div class="lg:col-span-4 space-y-6">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold">
               <span>A Life in Basketball</span>
             </div>
@@ -325,6 +325,25 @@
               Every tool I create is tested against real-world coaching needs so you can run your team more effectively.
             </p>
           </div>
+
+          <!-- Featured App -->
+          <aside class="lg:col-span-4 rounded-2xl bg-slate-900 border border-orange-500/40 p-6 shadow-xl shadow-orange-950/20">
+            <div class="flex items-center gap-3 mb-5">
+              <img src="./public/courtside-hub-logo.jpg" alt="Courtside Hub app icon" class="w-14 h-14 rounded-xl bg-white object-contain p-1" />
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-orange-400">New app</span>
+                <h3 class="text-xl font-bold text-white font-heading">Courtside Hub</h3>
+              </div>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed mb-5">
+              Plan practices, track live games, and manage your team in one basketball app built by a coach.
+            </p>
+            <p class="text-xs font-semibold text-emerald-400 mb-4">Now available on Google Play</p>
+            <a href="https://play.google.com/store/apps/details?id=com.courtsidestats.app.nwdgxs" target="_blank" rel="noopener noreferrer" class="w-full px-4 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+              <span>Get it on Google Play</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </aside>
         </div>
       </div>
     </section>
@@ -425,13 +444,13 @@
                   <img src="./public/courtside-hub-match-day.jpg" alt="Courtside Hub match day dashboard screenshot" class="h-full w-full rounded-md border border-slate-700 object-cover" />
                 </div>
                 <span class="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-slate-900/90 backdrop-blur-md border border-slate-700 text-orange-400 text-xs font-bold uppercase tracking-wider">Team Management</span>
-                <span class="absolute top-4 right-4 z-20 px-3 py-1 rounded-full bg-orange-500/20 backdrop-blur-md border border-orange-500/40 text-orange-300 text-xs font-semibold">Releases 1 December 2026</span>
+                <span class="absolute top-4 right-4 z-20 px-3 py-1 rounded-full bg-orange-500/20 backdrop-blur-md border border-orange-500/40 text-orange-300 text-xs font-semibold">Available on Google Play</span>
               </div>
 
               <div class="p-6 space-y-4">
                 <h3 class="text-2xl font-bold text-white font-heading">Courtside Hub: Basketball</h3>
                 <p class="text-sm font-medium text-orange-400">A different approach to live games, seasons, and player stats</p>
-                <p class="text-slate-300 text-sm leading-relaxed">Ditch the clipboards and scattered apps. Courtside Hub brings game planning, practice building, live stat tracking, roster management, and season-long player development into one coach-designed basketball assistant. The app releases on 1 December 2026; Club and communication features arrive in 2027.</p>
+                <p class="text-slate-300 text-sm leading-relaxed">Ditch the clipboards and scattered apps. Courtside Hub brings game planning, practice building, live stat tracking, roster management, and season-long player development into one coach-designed basketball assistant. Now available on Google Play. Club and communication features arrive in 2027.</p>
                 <div class="pt-2 border-t border-slate-800/80 space-y-2">
                   <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Key Features</p>
                   <ul class="space-y-1.5 text-xs text-slate-300">
@@ -448,13 +467,14 @@
             </div>
 
             <div class="p-6 pt-0 flex items-center justify-between gap-4">
-              <button onclick="openModal('Courtside Hub: Basketball', 'Team Management', 'Ditch the clipboards and scattered apps. Courtside Hub brings game planning, practice building, live stat tracking, roster management, and season-long player development into one coach-designed basketball assistant. The app releases on 1 December 2026; Club and communication features arrive in 2027.', ['Interactive playbook, tactical diagrams, and opponent scouting', 'Time-blocked practices, drill library, and coach sharing', 'Live box scores, advanced metrics, and shot charts', 'Player profiles, attendance, rotations, and playing time', 'Season stats, development reports, and exportable box scores', 'Offline access for practices and live games', 'Club and communication features coming in 2027'])" class="flex-1 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2">
+              <button onclick="openModal('Courtside Hub: Basketball', 'Team Management', 'Ditch the clipboards and scattered apps. Courtside Hub brings game planning, practice building, live stat tracking, roster management, and season-long player development into one coach-designed basketball assistant. Now available on Google Play. Club and communication features arrive in 2027.', ['Interactive playbook, tactical diagrams, and opponent scouting', 'Time-blocked practices, drill library, and coach sharing', 'Live box scores, advanced metrics, and shot charts', 'Player profiles, attendance, rotations, and playing time', 'Season stats, development reports, and exportable box scores', 'Offline access for practices and live games', 'Club and communication features coming in 2027'], 'https://play.google.com/store/apps/details?id=com.courtsidestats.app.nwdgxs')" class="flex-1 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2">
                 <span>Quick Preview</span>
                 <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
               </button>
-              <span class="flex-1 py-3 px-4 rounded-xl bg-slate-800 text-slate-400 text-xs font-bold uppercase tracking-wider flex items-center justify-center">
-                Releases 1 December 2026
-              </span>
+              <a href="https://play.google.com/store/apps/details?id=com.courtsidestats.app.nwdgxs" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-orange-500/20 flex items-center justify-center gap-2">
+                <span>Get it on Google Play</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
             </div>
           </div>
 
@@ -863,7 +883,7 @@
         "Since 2018": "Od 2018",
         "Coaching with Carlow": "Trener w Carlow",
         "3 Apps": "3 aplikacje",
-        "1 Available + 2 Coming Soon": "1 dostępna + 2 wkrótce",
+        "2 Available + 1 In Development": "2 dostępne + 1 w trakcie tworzenia",
         "Coaches & Players": "Trenerów i zawodników",
         "CoachBoard basketball app icon": "Ikona aplikacji koszykarskiej CoachBoard",
         "Your whole basketball season in one place: stats, live game tracking, insights, and league standings.": "Cały sezon koszykarski w jednym miejscu: statystyki, śledzenie meczów na żywo, analizy i tabele ligowe.",
@@ -873,6 +893,11 @@
         "Coach & Basketball Developer": "Trener i twórca rozwiązań dla koszykówki",
         "A Life in Basketball": "Życie z koszykówką",
         "Built by a Coach, for Coaches": "Stworzone przez trenera, dla trenerów",
+        "Courtside Hub app icon": "Ikona aplikacji Courtside Hub",
+        "New app": "Nowa aplikacja",
+        "Plan practices, track live games, and manage your team in one basketball app built by a coach.": "Planuj treningi, śledź mecze na żywo i zarządzaj drużyną w jednej aplikacji stworzonej przez trenera.",
+        "Now available on Google Play": "Już dostępna w Google Play",
+        "Get it on Google Play": "Pobierz w Google Play",
         "I spent over 20 years on the court in Poland and Ireland as a player, and since 2018, I’ve been coaching everything from U8 grassroots up to senior men's and national academy programs with Carlow Basketball.": "Przez ponad 20 lat grałem w Polsce i Irlandii, a od 2018 roku trenuję w Carlow Basketball zespoły na różnych poziomach — od grup młodzieżowych U8 po drużyny seniorskie i programy akademii narodowej.",
         "As a coach, I understand the everyday hurdles of team management and player development. As a developer, I build specialized apps to solve them.": "Jako trener znam codzienne wyzwania związane z prowadzeniem drużyny i rozwojem zawodników. Jako twórca oprogramowania buduję aplikacje, które pomagają je rozwiązywać.",
         "Every tool I create is tested against real-world coaching needs so you can run your team more effectively.": "Każde tworzone przeze mnie narzędzie sprawdzam w praktyce trenerskiej, aby pomóc skuteczniej prowadzić drużynę.",
@@ -901,11 +926,11 @@
         "Courtside Hub tactical playbook screenshot": "Zrzut ekranu taktycznej tablicy zagrywek Courtside Hub",
         "Courtside Hub live game stat tracking screenshot": "Zrzut ekranu śledzenia statystyk meczu na żywo w Courtside Hub",
         "Courtside Hub match day dashboard screenshot": "Zrzut ekranu pulpitu dnia meczowego Courtside Hub",
-        "Releases 1 December 2026": "Premiera 1 grudnia 2026",
+        "Available on Google Play": "Dostępna w Google Play",
         "Coming Soon": "Wkrótce",
         "Courtside Hub: Basketball": "Courtside Hub: koszykówka",
         "A different approach to live games, seasons, and player stats": "Nowe podejście do meczów, sezonów i statystyk zawodników",
-        "Ditch the clipboards and scattered apps. Courtside Hub brings game planning, practice building, live stat tracking, roster management, and season-long player development into one coach-designed basketball assistant. The app releases on 1 December 2026; Club and communication features arrive in 2027.": "Odstaw schowki i rozproszone aplikacje. Courtside Hub łączy planowanie meczów i treningów, statystyki na żywo, zarządzanie składem oraz całosezonowy rozwój zawodników w jednym asystencie stworzonym przez trenera. Aplikacja zostanie wydana 1 grudnia 2026 r.; funkcje Club i komunikacji pojawią się w 2027 r.",
+        "Ditch the clipboards and scattered apps. Courtside Hub brings game planning, practice building, live stat tracking, roster management, and season-long player development into one coach-designed basketball assistant. Now available on Google Play. Club and communication features arrive in 2027.": "Odstaw schowki i rozproszone aplikacje. Courtside Hub łączy planowanie meczów i treningów, statystyki na żywo, zarządzanie składem oraz całosezonowy rozwój zawodników w jednym asystencie stworzonym przez trenera. Aplikacja jest już dostępna w Google Play. Funkcje Club i komunikacji pojawią się w 2027 r.",
         "Interactive playbook, tactical diagrams, and opponent scouting": "Interaktywny playbook, diagramy taktyczne i analiza przeciwników",
         "Time-blocked practices, drill library, and coach sharing": "Treningi podzielone na bloki, biblioteka ćwiczeń i współpraca trenerów",
         "Live box scores, advanced metrics, and shot charts": "Wyniki i statystyki na żywo, zaawansowane wskaźniki i mapy rzutów",

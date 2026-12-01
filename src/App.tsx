@@ -417,9 +417,9 @@ export default function App() {
       {/* ABOUT / BIO SECTION */}
       <section id="about" className="py-24 bg-[#0e1422]">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid lg:grid-cols-12 gap-12 items-center">
+          <div className="grid lg:grid-cols-12 gap-8 items-center">
             {/* Coach Avatar */}
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-4">
               <div className="relative max-w-md mx-auto">
                 <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-orange-500/30 to-amber-500/0 blur-xl"></div>
                 <div className="relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 shadow-2xl">
@@ -437,7 +437,7 @@ export default function App() {
             </div>
 
             {/* Bio Content */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-4 space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold">
                 <span>{translate('A Life in Basketball', 'Życie z koszykówką')}</span>
               </div>
@@ -458,6 +458,41 @@ export default function App() {
                 {translate('Over decades of playing and coaching teams at every developmental stage, I realized how much time coaches spend managing logistics, playbooks, and team operations instead of focusing on what really matters: developing players. That’s why I started building software tailored specifically for basketball coaches—creating intuitive apps designed by someone who truly knows the game from the inside out.', 'Po wielu latach gry i trenowania zespołów na każdym etapie rozwoju zauważyłem, ile czasu trenerzy poświęcają logistyce, playbookom i organizacji drużyny zamiast temu, co najważniejsze — rozwojowi zawodników. Dlatego zacząłem tworzyć oprogramowanie dla trenerów koszykówki: intuicyjne aplikacje zaprojektowane przez osobę, która naprawdę zna tę dyscyplinę od podszewki.')}
               </p>
             </div>
+
+            {/* Featured App */}
+            <aside className="lg:col-span-4 rounded-2xl bg-slate-900 border border-orange-500/40 p-6 shadow-xl shadow-orange-950/20">
+              <div className="flex items-center gap-3 mb-5">
+                <img
+                  src="./public/courtside-hub-logo.jpg"
+                  alt={translate('Courtside Hub app icon', 'Ikona aplikacji Courtside Hub')}
+                  className="w-14 h-14 rounded-xl bg-white object-contain p-1"
+                />
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-orange-400">
+                    {translate('New app', 'Nowa aplikacja')}
+                  </span>
+                  <h3 className="text-xl font-bold text-white font-heading">Courtside Hub</h3>
+                </div>
+              </div>
+              <p className="text-sm text-slate-300 leading-relaxed mb-5">
+                {translate(
+                  'Plan practices, track live games, and manage your team in one basketball app built by a coach.',
+                  'Planuj treningi, śledź mecze na żywo i zarządzaj drużyną w jednej aplikacji stworzonej przez trenera.'
+                )}
+              </p>
+              <p className="text-xs font-semibold text-emerald-400 mb-4">
+                {translate('Now available on Google Play', 'Już dostępna w Google Play')}
+              </p>
+              <a
+                href="https://play.google.com/store/apps/details?id=com.courtsidestats.app.nwdgxs"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full px-4 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2"
+              >
+                <span>{translate('Get it on Google Play', 'Pobierz w Google Play')}</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </aside>
           </div>
         </div>
       </section>
