@@ -271,6 +271,7 @@ export default function App() {
             <a href="#about" className="hover:text-white transition-colors whitespace-nowrap shrink-0">{translate('About', 'O mnie')}</a>
             <a href="#apps" className="hover:text-white transition-colors whitespace-nowrap shrink-0">{translate('Apps & Tools', 'Aplikacje i narzędzia')}</a>
             <a href="#programs" className="hover:text-white transition-colors whitespace-nowrap shrink-0">{translate('Drills & Programs', 'Ćwiczenia i programy')}</a>
+            <a href="#blog" className="hover:text-white transition-colors whitespace-nowrap shrink-0">{translate('Blog', 'Blog')}</a>
             <a href="#insights" className="hover:text-white transition-colors whitespace-nowrap shrink-0">{translate('Coaching Tips', 'Porady trenerskie')}</a>
             <a href="#contact" className="hover:text-white transition-colors whitespace-nowrap shrink-0">{translate('Contact', 'Kontakt')}</a>
             <button
@@ -311,6 +312,7 @@ export default function App() {
             <a href="#about" onClick={() => setMobileMenuOpen(false)} className="block text-slate-300 hover:text-white py-1">{translate('About', 'O mnie')}</a>
             <a href="#apps" onClick={() => setMobileMenuOpen(false)} className="block text-slate-300 hover:text-white py-1">{translate('Apps & Tools', 'Aplikacje i narzędzia')}</a>
             <a href="#programs" onClick={() => setMobileMenuOpen(false)} className="block text-slate-300 hover:text-white py-1">{translate('Drills & Programs', 'Ćwiczenia i programy')}</a>
+            <a href="#blog" onClick={() => setMobileMenuOpen(false)} className="block text-slate-300 hover:text-white py-1">{translate('Blog', 'Blog')}</a>
             <a href="#insights" onClick={() => setMobileMenuOpen(false)} className="block text-slate-300 hover:text-white py-1">{translate('Coaching Tips', 'Porady trenerskie')}</a>
             <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="block text-slate-300 hover:text-white py-1">{translate('Contact', 'Kontakt')}</a>
             <button
@@ -725,6 +727,63 @@ export default function App() {
             <p className="text-sm text-slate-400 text-center mt-5">
               {translate('Watch and use this drill with your team to reinforce key basketball habits.', 'Obejrzyj ćwiczenie i wykorzystaj je z drużyną, aby utrwalać kluczowe nawyki koszykarskie.')}
             </p>
+          </article>
+        </div>
+      </section>
+
+      {/* BLOG SECTION */}
+      <section id="blog" className="py-24 border-t border-slate-800/80">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-semibold mb-3">
+              <span>{translate('CoachMattB Journal', 'Dziennik CoachMattB')}</span>
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-white font-heading uppercase tracking-tight">
+              {translate('Blog', 'Blog')}
+            </h2>
+            <p className="text-slate-400 text-sm mt-3 max-w-2xl mx-auto">
+              {translate('Commentary on Irish basketball, coaching, player development, and the work required to grow the game.', 'Komentarze o irlandzkiej koszykówce, szkoleniu, rozwijaniu zawodników i działaniach potrzebnych do rozwoju tej dyscypliny.')}
+            </p>
+          </div>
+
+          <article className="group max-w-5xl mx-auto overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 shadow-xl shadow-black/20 hover:border-orange-500/40 transition-all">
+            <div className="grid md:grid-cols-[0.75fr_1.25fr]">
+              <div className="relative min-h-72 overflow-hidden bg-[#dfe4e8] p-8 flex items-end">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(249,115,22,0.35),transparent_35%),linear-gradient(135deg,#f8fafc,#cbd5e1)]" />
+                <div className="relative z-10 max-w-xs rounded-2xl border border-slate-300/80 bg-white/95 p-6 shadow-2xl">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-orange-600">Ireland · Basketball</span>
+                  <p className="mt-3 text-xl font-black leading-tight text-slate-950 font-heading">
+                    {translate('Why Is a Country of 5 Million Losing the Basketball Race to Iceland?', 'Dlaczego kraj liczący 5 milionów mieszkańców przegrywa wyścig koszykarski z Islandią?')}
+                  </p>
+                  <p className="mt-3 text-xs font-semibold text-slate-600">By CoachMattB</p>
+                </div>
+              </div>
+              <div className="p-6 sm:p-8 flex flex-col justify-center">
+                <div className="flex flex-wrap items-center gap-3 text-xs">
+                  <span className="text-orange-400 font-bold uppercase tracking-widest">{translate('Featured article', 'Polecany artykuł')}</span>
+                  <span className="text-slate-500">9 December 2026</span>
+                </div>
+                <h3 className="mt-3 text-2xl sm:text-3xl font-bold text-white font-heading">
+                  {translate('Why Is a Country of 5 Million Losing the Basketball Race to Iceland?', 'Dlaczego kraj liczący 5 milionów mieszkańców przegrywa wyścig koszykarski z Islandią?')}
+                </h3>
+                <p className="mt-4 text-sm leading-relaxed text-slate-300">
+                  {translate(
+                    'Iceland has a tiny population and an established basketball pathway. Ireland has far more people, but the sport is held together by volunteers, competing for limited halls and attention. This article looks at the gap and the practical changes that could improve the system.',
+                    'Islandia ma niewielką populację i ugruntowaną ścieżkę rozwoju koszykówki. Irlandia liczy znacznie więcej mieszkańców, ale sport opiera się głównie na wolontariuszach i musi konkurować o sale oraz uwagę młodych osób. Ten artykuł analizuje różnice i praktyczne działania potrzebne do poprawy systemu.'
+                  )}
+                </p>
+                <div className="flex flex-wrap gap-3 mt-6">
+                  <a href="./irish-basketball-struggles-coachmattb.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white text-xs font-bold uppercase tracking-wider transition-all">
+                    <BookOpen className="w-4 h-4" />
+                    {translate('Read Article', 'Czytaj artykuł')}
+                  </a>
+                  <a href="./irish-basketball-struggles-coachmattb.pdf" download className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold uppercase tracking-wider transition-colors">
+                    <Download className="w-4 h-4" />
+                    {translate('Download PDF', 'Pobierz PDF')}
+                  </a>
+                </div>
+              </div>
+            </div>
           </article>
         </div>
       </section>

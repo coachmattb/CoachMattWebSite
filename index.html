@@ -130,6 +130,7 @@
           <a href="#about" class="hover:text-white transition-colors whitespace-nowrap shrink-0">About</a>
           <a href="#apps" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Apps & Tools</a>
           <a href="#programs" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Drills & Programs</a>
+          <a href="#blog" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Blog</a>
           <a href="#insights" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Coaching Tips</a>
           <a href="#contact" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Contact</a>
           <button type="button" onclick="setLanguage(currentLanguage === 'en' ? 'pl' : 'en')" class="rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-bold text-orange-300 hover:border-orange-500 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-400" aria-label="Change language to Polish" aria-pressed="false">
@@ -192,6 +193,7 @@
         <a href="#about" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-white py-1">About</a>
         <a href="#apps" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-white py-1">Apps & Tools</a>
         <a href="#programs" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-white py-1">Drills & Programs</a>
+        <a href="#blog" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-white py-1">Blog</a>
         <a href="#insights" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-white py-1">Coaching Tips</a>
         <a href="#contact" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-white py-1">Contact</a>
         <button type="button" onclick="setLanguage(currentLanguage === 'en' ? 'pl' : 'en'); toggleMobileMenu();" class="rounded-lg border border-slate-700 px-3 py-2 text-sm font-bold text-orange-300 hover:border-orange-500 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-400" aria-label="Change language to Polish" aria-pressed="false">
@@ -602,6 +604,54 @@
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen
             ></iframe>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BLOG SECTION -->
+    <section id="blog" class="py-24 border-t border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-semibold mb-3">
+            <span>CoachMattB Journal</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white font-heading uppercase tracking-tight">Blog</h2>
+          <p class="text-slate-400 text-sm mt-3 max-w-2xl mx-auto">
+            Commentary on Irish basketball, coaching, player development, and the work required to grow the game.
+          </p>
+        </div>
+
+        <article class="group max-w-5xl mx-auto overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 shadow-xl shadow-black/20 hover:border-orange-500/40 transition-all">
+          <div class="grid md:grid-cols-[0.75fr_1.25fr]">
+            <div class="relative min-h-72 overflow-hidden bg-slate-200 p-8 flex items-end">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(249,115,22,0.35),transparent_35%),linear-gradient(135deg,#f8fafc,#cbd5e1)]"></div>
+              <div class="relative z-10 max-w-xs rounded-2xl border border-slate-300/80 bg-white/95 p-6 shadow-2xl">
+                <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-orange-600">Ireland · Basketball</span>
+                <p class="mt-3 text-xl font-black leading-tight text-slate-950">Why Is a Country of 5 Million Losing the Basketball Race to Iceland?</p>
+                <p class="mt-3 text-xs font-semibold text-slate-600">By CoachMattB</p>
+              </div>
+            </div>
+            <div class="p-6 sm:p-8 flex flex-col justify-center">
+              <div class="flex flex-wrap items-center gap-3 text-xs">
+                <span class="text-orange-400 font-bold uppercase tracking-widest">Featured article</span>
+                <span class="text-slate-500">9 December 2026</span>
+              </div>
+              <h3 class="mt-3 text-2xl sm:text-3xl font-bold text-white">Why Is a Country of 5 Million Losing the Basketball Race to Iceland?</h3>
+              <p class="mt-4 text-sm leading-relaxed text-slate-300">
+                Iceland has a tiny population and an established basketball pathway. Ireland has far more people, but the sport is held together by volunteers, competing for limited halls and attention. This article looks at the gap and the practical changes that could improve the system.
+              </p>
+              <div class="flex flex-wrap gap-3 mt-6">
+                <a href="./irish-basketball-struggles-coachmattb.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white text-xs font-bold uppercase tracking-wider transition-all">
+                  <i data-lucide="book-open" class="w-4 h-4"></i>
+                  Read Article
+                </a>
+                <a href="./irish-basketball-struggles-coachmattb.pdf" download class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold uppercase tracking-wider transition-colors">
+                  <i data-lucide="download" class="w-4 h-4"></i>
+                  Download PDF
+                </a>
+              </div>
+            </div>
           </div>
         </article>
       </div>
