@@ -111,26 +111,6 @@ export default function App() {
 
   const apps: AppItem[] = [
     {
-      id: 'coachboard',
-      title: 'CoachBoard',
-      category: 'Analytics',
-      tagline: translate('Your entire basketball season, all in one place', 'Cały sezon koszykarski w jednej aplikacji'),
-      description: translate(
-        'Manage your basketball season from one app: track schedules and league standings, follow team and player stats, record live game stats, and turn the season’s numbers into useful insights.',
-        'Zarządzaj sezonem koszykarskim w jednej aplikacji: śledź terminarz i tabele ligowe, sprawdzaj statystyki drużyny i zawodników, zapisuj statystyki meczowe na żywo i zamieniaj dane w przydatne wnioski.'
-      ),
-      features: [
-        translate('Season tracking, schedules, and league standings', 'Terminarz sezonu i tabele ligowe'),
-        translate('Team stats and individual player stat profiles', 'Statystyki drużyny i profile zawodników'),
-        translate('Live game stat tracking from the sideline', 'Śledzenie statystyk meczu na żywo z ławki trenerskiej'),
-        translate('Season insights to follow team and player progress', 'Analizy sezonu i postępów drużyny oraz zawodników')
-      ],
-      image: './public/coachboard-icon.png',
-      imageFit: 'contain',
-      url: 'https://play.google.com/store/apps/details?id=com.coachmattb.coachboard',
-      metrics: translate('All-in-One Season Hub', 'Centrum całego sezonu')
-    },
-    {
       id: 'courtside-hub',
       title: 'Courtside Hub: Basketball',
       category: 'Team Management',
@@ -158,6 +138,26 @@ export default function App() {
       ],
       url: 'https://play.google.com/store/apps/details?id=com.courtsidestats.app.nwdgxs',
       metrics: translate('Available on Google Play', 'Dostępna w Google Play')
+    },
+    {
+      id: 'coachboard',
+      title: 'CoachBoard',
+      category: 'Analytics',
+      tagline: translate('Your entire basketball season, all in one place', 'Cały sezon koszykarski w jednej aplikacji'),
+      description: translate(
+        'Manage your basketball season from one app: track schedules and league standings, follow team and player stats, record live game stats, and turn the season’s numbers into useful insights.',
+        'Zarządzaj sezonem koszykarskim w jednej aplikacji: śledź terminarz i tabele ligowe, sprawdzaj statystyki drużyny i zawodników, zapisuj statystyki meczowe na żywo i zamieniaj dane w przydatne wnioski.'
+      ),
+      features: [
+        translate('Season tracking, schedules, and league standings', 'Terminarz sezonu i tabele ligowe'),
+        translate('Team stats and individual player stat profiles', 'Statystyki drużyny i profile zawodników'),
+        translate('Live game stat tracking from the sideline', 'Śledzenie statystyk meczu na żywo z ławki trenerskiej'),
+        translate('Season insights to follow team and player progress', 'Analizy sezonu i postępów drużyny oraz zawodników')
+      ],
+      image: './public/coachboard-icon.png',
+      imageFit: 'contain',
+      url: 'https://play.google.com/store/apps/details?id=com.coachmattb.coachboard',
+      metrics: translate('All-in-One Season Hub', 'Centrum całego sezonu')
     }
   ];
 
@@ -540,10 +540,22 @@ export default function App() {
             {filteredApps.map((app) => (
               <div 
                 key={app.id} 
-                className="group rounded-2xl bg-slate-900 border border-slate-800 hover:border-orange-500/50 transition-all duration-300 overflow-hidden flex flex-col justify-between shadow-xl"
+                className={`group rounded-2xl bg-slate-900 overflow-hidden flex flex-col justify-between shadow-xl transition-all duration-300 ${
+                  app.id === 'courtside-hub'
+                    ? 'md:col-span-2 border-2 border-orange-500/70 shadow-orange-500/10 ring-1 ring-orange-500/20'
+                    : 'border border-slate-800 hover:border-orange-500/50'
+                }`}
               >
                 <div>
-                  <div className="relative h-56 overflow-hidden bg-slate-950">
+                  {app.id === 'courtside-hub' && (
+                    <div className="px-6 pt-5 pb-0">
+                      <span className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-500/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
+                        <Trophy className="h-3.5 w-3.5" />
+                        {translate('Flagship App', 'Aplikacja flagowa')}
+                      </span>
+                    </div>
+                  )}
+                  <div className={`relative overflow-hidden bg-slate-950 ${app.id === 'courtside-hub' ? 'h-72 md:h-80' : 'h-56'}`}>
                     {app.screenshots ? (
                       <div className="grid h-full w-full grid-cols-[1.15fr_0.85fr] items-stretch gap-2 bg-slate-950 p-3">
                         <img src={app.image} alt={translate(`${app.title} season statistics`, `Statystyki sezonowe aplikacji ${app.title}`)} className="h-full w-full rounded-lg border border-slate-700 object-cover" />
@@ -882,7 +894,7 @@ export default function App() {
               </a>
             </div>
             <div className="flex items-center gap-6">
-              <a href="#about" className="hover:text-slate-400">{translate('Privacy Policy', 'Polityka prywatności')}</a>
+              <a href="./privacy-policy-coachmattb-courtside-hub.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-slate-400">{translate('Privacy Policy', 'Polityka prywatności')}</a>
               <a href="#apps" className="hover:text-slate-400">{translate('Terms of Service', 'Warunki korzystania')}</a>
               <a href="#contact" className="hover:text-slate-400">{translate('Support', 'Pomoc')}</a>
             </div>
