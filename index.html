@@ -86,21 +86,6 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
-    <script type="module">
-      import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
-
-      analytics.init({
-        projectKey: 'hck_pk_xuatxfcywWXToXLhCRIIakTRjBD7PF-f',
-        install: {
-          framework: 'web',
-          agent: 'other',
-        },
-        site: 'landing',
-      });
-
-      window.heycatchAnalytics = analytics;
-    </script>
-
     <style>
       body {
         font-family: 'Plus Jakarta Sans', sans-serif;
@@ -943,7 +928,7 @@
             </a>
           </div>
           <div class="flex items-center gap-6">
-            <a href="./privacy-policy-coachmattb-courtside-hub.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-slate-400">Privacy Policy</a>
+            <a href="./privacy-policy.html" target="_blank" rel="noopener noreferrer" class="hover:text-slate-400">Privacy Policy</a>
             <a href="#apps" class="hover:text-slate-400">Terms of Service</a>
             <a href="#contact" class="hover:text-slate-400">Support</a>
           </div>
@@ -1362,9 +1347,6 @@
           }
 
           form.classList.add('hidden');
-          if (window.heycatchAnalytics) {
-            window.heycatchAnalytics.trackEvent('contact_form_submitted');
-          }
           document.getElementById('contact-success').classList.remove('hidden');
           form.reset();
           setTimeout(() => {
@@ -1421,9 +1403,6 @@
           form.classList.add('hidden');
           successMessage.classList.remove('hidden');
           form.reset();
-          if (window.heycatchAnalytics) {
-            window.heycatchAnalytics.trackEvent('newsletter_signup_submitted');
-          }
         } catch (error) {
           console.error('Newsletter signup failed', error);
           errorMessage.textContent = currentLanguage === 'pl'

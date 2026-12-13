@@ -1070,7 +1070,7 @@ export default function App() {
               </a>
             </div>
             <div className="flex items-center gap-6">
-              <a href="./privacy-policy-coachmattb-courtside-hub.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-slate-400">{translate('Privacy Policy', 'Polityka prywatności')}</a>
+              <a href="./privacy-policy.html" target="_blank" rel="noopener noreferrer" className="hover:text-slate-400">{translate('Privacy Policy', 'Polityka prywatności')}</a>
               <a href="#apps" className="hover:text-slate-400">{translate('Terms of Service', 'Warunki korzystania')}</a>
               <a href="#contact" className="hover:text-slate-400">{translate('Support', 'Pomoc')}</a>
             </div>
