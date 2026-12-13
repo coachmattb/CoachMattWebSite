@@ -72,6 +72,18 @@ function SocialLinks({ className, compact = false }: SocialLinksProps) {
           <path d="M13.8 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5H17V3.9c-.7-.1-1.6-.2-2.6-.2-2.6 0-4.4 1.6-4.4 4.5V10H7v3h3v8h3.8Z" />
         </svg>
       </a>
+      <a href="https://youtube.com/@coachmattb77" target="_blank" rel="noopener noreferrer" className={linkClassName} aria-label="YouTube">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={iconClassName}>
+          <path d="M22 12s0-4-1-5-9-1-9-1-8 0-9 1-1 5-1 5 0 4 1 5 9 1 9 1 8 0 9-1 1-5 1-5Z" />
+          <path d="m10 9 5 3-5 3z" />
+        </svg>
+      </a>
+      <a href="https://www.tiktok.com/@coachmattb77" target="_blank" rel="noopener noreferrer" className={linkClassName} aria-label="TikTok">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={iconClassName}>
+          <path d="M15 4v10.25a4.25 4.25 0 1 1-4-4.24" />
+          <path d="M15 4c.5 3 2.4 4.7 5 5.2" />
+        </svg>
+      </a>
     </div>
   );
 }
@@ -87,6 +99,10 @@ export default function App() {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [contactError, setContactError] = useState<string | null>(null);
   const [isSubmittingContact, setIsSubmittingContact] = useState(false);
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
+  const [newsletterError, setNewsletterError] = useState<string | null>(null);
+  const [isSubmittingNewsletter, setIsSubmittingNewsletter] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -252,6 +268,41 @@ export default function App() {
     }
   };
 
+  const handleNewsletterSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setNewsletterError(null);
+    setIsSubmittingNewsletter(true);
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/coachmattb@proton.me', {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          email: newsletterEmail,
+          _replyto: newsletterEmail,
+          _subject: 'Newsletter signup: coaching tips and iPhone launch news',
+          message: 'Opted in to occasional coaching tips and iPhone app launch updates.'
+        })
+      });
+      const result = await response.json() as { success?: boolean | string; message?: string };
+
+      if (!response.ok || (result.success !== true && result.success !== 'true')) {
+        throw new Error(result.message || 'The email service rejected the signup.');
+      }
+
+      setNewsletterSubmitted(true);
+      setNewsletterEmail('');
+    } catch (error) {
+      console.error('Newsletter signup failed', error);
+      setNewsletterError('We couldn’t complete your signup. Please try again or email coachmattb@proton.me.');
+    } finally {
+      setIsSubmittingNewsletter(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#0b0f19] text-slate-100 selection:bg-orange-500 selection:text-white">
       {/* TOP NAVIGATION BAR */}
@@ -392,23 +443,27 @@ export default function App() {
             <div className="relative rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden shadow-2xl">
               <div className="w-full h-[380px] bg-gradient-to-br from-slate-900 via-slate-950 to-orange-950 flex flex-col items-center justify-center p-8 pb-28 text-center relative overflow-hidden">
                 <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#f97316_1px,transparent_1px)] [background-size:16px_16px]" />
-                <img src="./public/coachboard-icon.png" alt={translate('CoachBoard basketball app icon', 'Ikona aplikacji koszykarskiej CoachBoard')} className="relative z-10 w-32 h-32 rounded-2xl bg-white object-contain p-2 mb-4 shadow-2xl shadow-orange-500/20" />
-                <h3 className="text-3xl font-bold text-white font-heading mb-2">CoachBoard</h3>
-                <p className="text-xs text-slate-300 max-w-sm">{translate('Your whole basketball season in one place: stats, live game tracking, insights, and league standings.', 'Cały sezon koszykarski w jednym miejscu: statystyki, śledzenie meczów na żywo, analizy i tabele ligowe.')}</p>
+                <img src="./public/courtside-hub-logo.jpg" alt={translate('Courtside Hub app icon', 'Ikona aplikacji Courtside Hub')} className="relative z-10 w-32 h-32 rounded-2xl bg-white object-contain p-2 mb-4 shadow-2xl shadow-orange-500/20" />
+                <h3 className="text-3xl font-bold text-white font-heading mb-2">Courtside Hub</h3>
+                <p className="text-xs text-slate-300 max-w-sm">{translate('Plan practices, track live games, and manage your team in one basketball app built by a coach.', 'Planuj treningi, śledź mecze na żywo i zarządzaj drużyną w jednej aplikacji stworzonej przez trenera.')}</p>
+                <p className="mt-2 text-[10px] text-slate-400">
+                  {translate('Android now. iPhone version coming.', 'Android już teraz. Wersja na iPhone’a wkrótce.')}{' '}
+                  <a href="#ios-signup" className="font-semibold text-orange-300 hover:text-orange-200 underline underline-offset-2">{translate('Join the list.', 'Dołącz do listy.')}</a>
+                </p>
               </div>
               
               <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-slate-900/90 backdrop-blur-md border border-slate-800 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-lg bg-orange-500/20 border border-orange-500/40 flex items-center justify-center text-orange-400">
-                    <BarChart3 className="w-5 h-5" />
+                    <Trophy className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-white">CoachBoard</h3>
-                    <p className="text-xs text-slate-400">{translate('Season stats, schedules & standings', 'Statystyki sezonowe, terminarz i tabele')}</p>
+                    <h3 className="text-sm font-bold text-white">Courtside Hub</h3>
+                    <p className="text-xs text-slate-400">{translate('Live games, practices & team management', 'Mecze na żywo, treningi i zarządzanie zespołem')}</p>
                   </div>
                 </div>
-                <a href="https://play.google.com/store/apps/details?id=com.coachmattb.coachboard" target="_blank" rel="noopener noreferrer" className="px-3 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition-colors whitespace-nowrap">
-                  {translate('Get the App', 'Pobierz aplikację')}
+                <a href="https://play.google.com/store/apps/details?id=com.courtsidestats.app.nwdgxs" target="_blank" rel="noopener noreferrer" className="px-3 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition-colors whitespace-nowrap">
+                  {translate('Get it on Google Play', 'Pobierz w Google Play')}
                 </a>
               </div>
             </div>
@@ -494,6 +549,10 @@ export default function App() {
                 <span>{translate('Get it on Google Play', 'Pobierz w Google Play')}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
+              <p className="mt-3 text-center text-xs text-slate-400">
+                {translate('Android now. iPhone version coming.', 'Android już teraz. Wersja na iPhone’a wkrótce.')}{' '}
+                <a href="#ios-signup" className="font-semibold text-orange-300 hover:text-orange-200 underline underline-offset-2">{translate('Join the list.', 'Dołącz do listy.')}</a>
+              </p>
             </aside>
           </div>
         </div>
@@ -625,7 +684,8 @@ export default function App() {
                   )}
                 </div>
 
-                <div className="p-6 pt-0 flex items-center justify-between gap-4">
+                <div className="p-6 pt-0 space-y-3">
+                  <div className="flex items-center justify-between gap-4">
                   <button
                     onClick={() => setSelectedApp(app)}
                     className="flex-1 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
@@ -650,6 +710,11 @@ export default function App() {
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   )}
+                  </div>
+                  <p className="text-center text-xs text-slate-400">
+                    {translate('Android now. iPhone version coming.', 'Android już teraz. Wersja na iPhone’a wkrótce.')}{' '}
+                    <a href="#ios-signup" className="font-semibold text-orange-300 hover:text-orange-200 underline underline-offset-2">{translate('Join the list.', 'Dołącz do listy.')}</a>
+                  </p>
                 </div>
               </div>
             ))}
@@ -838,6 +903,58 @@ export default function App() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      <section id="ios-signup" className="py-16 border-t border-slate-800/80">
+        <div className="max-w-3xl mx-auto px-6">
+          <div className="rounded-3xl bg-slate-900 border border-orange-500/30 p-8 sm:p-10 shadow-xl">
+            <div className="text-center max-w-xl mx-auto mb-7">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-heading">
+                {translate('Get coaching tips and iOS launch news', 'Otrzymuj porady trenerskie i informacje o premierze na iOS')}
+              </h2>
+              <p className="text-sm text-slate-400 mt-2">
+                {translate('Signups are sent to coachmattb@proton.me through FormSubmit.', 'Zgłoszenia są wysyłane do coachmattb@proton.me przez FormSubmit.')}
+              </p>
+            </div>
+
+            {newsletterSubmitted ? (
+              <p role="status" className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-center text-sm text-emerald-300">
+                {translate("You're on the list! Watch your inbox for coaching tips and iPhone launch news.", 'Jesteś na liście! Wypatruj porad trenerskich i informacji o premierze na iPhone’a.')}
+              </p>
+            ) : (
+              <form onSubmit={handleNewsletterSubmit} className="space-y-4">
+                {newsletterError && (
+                  <p role="alert" className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-sm text-red-300">
+                    {translate('We couldn’t complete your signup. Please try again or email coachmattb@proton.me.', 'Nie udało się zapisać. Spróbuj ponownie lub napisz na adres coachmattb@proton.me.')}
+                  </p>
+                )}
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <label htmlFor="newsletter-email" className="sr-only">{translate('Your email address', 'Twój adres e-mail')}</label>
+                  <input
+                    id="newsletter-email"
+                    type="email"
+                    required
+                    value={newsletterEmail}
+                    onChange={(e) => setNewsletterEmail(e.target.value)}
+                    placeholder={translate('Your email address', 'Twój adres e-mail')}
+                    className="flex-1 px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 text-sm"
+                  />
+                  <button
+                    type="submit"
+                    disabled={isSubmittingNewsletter}
+                    className="px-6 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 disabled:opacity-60 text-white text-sm font-bold transition-all"
+                  >
+                    {isSubmittingNewsletter ? translate('Submitting...', 'Wysyłanie...') : translate('Subscribe', 'Zapisz się')}
+                  </button>
+                </div>
+                <label className="flex items-start gap-2 text-xs text-slate-400">
+                  <input type="checkbox" required className="mt-0.5 accent-orange-500" />
+                  <span>{translate('I agree to receive occasional coaching tips and iPhone app launch updates by email.', 'Wyrażam zgodę na otrzymywanie e-mailem okazjonalnych porad trenerskich i informacji o premierze aplikacji na iPhone’a.')}</span>
+                </label>
+              </form>
+            )}
           </div>
         </div>
       </section>
