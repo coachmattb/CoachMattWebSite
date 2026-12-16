@@ -341,6 +341,12 @@ export default function App() {
 
           {/* Zone 4: Primary Action */}
           <div className="flex items-center gap-1 sm:gap-3 shrink-0">
+            <div className="hidden md:flex items-center gap-2">
+              <span className="text-[10px] text-slate-500">{translate('Page views', 'Wyświetlenia')}</span>
+              <a href="https://visitor-badge.laobi.icu/" target="_blank" rel="noopener noreferrer" title={translate('Page-view counter provided by Visitor Badge', 'Licznik wyświetleń Visitor Badge')} aria-label={translate('Page-view count provided by Visitor Badge', 'Liczba wyświetleń według Visitor Badge')}>
+                <img src={'https://visitor-badge.laobi.icu/badge?page_id=coachmattb.CoachMattWebSite&left_text=page%20views&right_color=orange'} alt={translate('Live page-view counter', 'Licznik wyświetleń na żywo')} referrerPolicy="no-referrer" className="h-5" />
+              </a>
+            </div>
             <a 
               href="#apps" 
               className="hidden xl:inline-flex px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-orange-500 to-amber-600 rounded-xl hover:from-orange-600 hover:to-amber-700 shadow-lg shadow-orange-500/25 transition-all whitespace-nowrap shrink-0"
@@ -360,6 +366,12 @@ export default function App() {
         {/* Mobile Menu Dropdown */}
         {mobileMenuOpen && (
           <div className="lg:hidden bg-slate-900 border-b border-slate-800 px-6 py-4 space-y-3">
+            <div className="md:hidden flex items-center gap-2 py-1">
+              <span className="text-xs text-slate-400">{translate('Page views', 'Wyświetlenia')}</span>
+              <a href="https://visitor-badge.laobi.icu/" target="_blank" rel="noopener noreferrer" title={translate('Page-view counter provided by Visitor Badge', 'Licznik wyświetleń Visitor Badge')} aria-label={translate('Page-view count provided by Visitor Badge', 'Liczba wyświetleń według Visitor Badge')}>
+                <img src={'https://visitor-badge.laobi.icu/badge?page_id=coachmattb.CoachMattWebSite&left_text=page%20views&right_color=orange'} alt={translate('Live page-view counter', 'Licznik wyświetleń na żywo')} referrerPolicy="no-referrer" className="h-5" />
+              </a>
+            </div>
             <a href="#about" onClick={() => setMobileMenuOpen(false)} className="block text-slate-300 hover:text-white py-1">{translate('About', 'O mnie')}</a>
             <a href="#apps" onClick={() => setMobileMenuOpen(false)} className="block text-slate-300 hover:text-white py-1">{translate('Apps & Tools', 'Aplikacje i narzędzia')}</a>
             <a href="#programs" onClick={() => setMobileMenuOpen(false)} className="block text-slate-300 hover:text-white py-1">{translate('Drills & Programs', 'Ćwiczenia i programy')}</a>
@@ -504,7 +516,7 @@ export default function App() {
               </h2>
 
               <p className="text-slate-300 text-base leading-relaxed">
-                {translate('Basketball isn’t just a game to me—it’s been a life long journey. My love for the game started on the court in Poland, playing high school and college ball from 1985 to 2006, and continuing into Masters basketball in Ireland.', 'Koszykówka to dla mnie coś więcej niż gra — to droga na całe życie. Moja przygoda zaczęła się na parkietach w Polsce, gdzie w latach 1985–2006 grałem w szkole średniej i na studiach, a później kontynuowałem karierę w irlandzkiej lidze Masters.')}
+                {translate('Since 2018, I’ve coached basketball players at every level—from U8 grassroots and Academy programs to senior men’s teams and the Basketball Ireland Academy.', 'Od 2018 roku trenuję koszykarzy na wszystkich poziomach — od grup młodzieżowych U8 i programów akademii po drużyny seniorskie i Basketball Ireland Academy.')}
               </p>
 
               <p className="text-slate-300 text-base leading-relaxed">
@@ -1063,12 +1075,6 @@ export default function App() {
 
           <div className="border-t border-slate-900 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
             <p>© {new Date().getFullYear()} CoachMattB. {translate('All rights reserved. Built for basketball coaches & creators.', 'Wszelkie prawa zastrzeżone. Stworzone dla trenerów i twórców koszykarskich.')}</p>
-            <div className="flex items-center gap-2">
-              <span>{translate('Page views', 'Wyświetlenia')}</span>
-              <a href="https://visitor-badge.laobi.icu/" target="_blank" rel="noopener noreferrer" title={translate('Page-view counter provided by Visitor Badge', 'Licznik wyświetleń Visitor Badge')} aria-label={translate('Page-view count provided by Visitor Badge', 'Liczba wyświetleń według Visitor Badge')}>
-                <img src={'https://visitor-badge.laobi.icu/badge?page_id=coachmattb.CoachMattWebSite&left_text=page%20views&right_color=orange'} alt={translate('Live page-view counter', 'Licznik wyświetleń na żywo')} referrerPolicy="no-referrer" />
-              </a>
-            </div>
             <div className="flex items-center gap-6">
               <a href="./privacy-policy.html" target="_blank" rel="noopener noreferrer" className="hover:text-slate-400">{translate('Privacy Policy', 'Polityka prywatności')}</a>
               <a href="#apps" className="hover:text-slate-400">{translate('Terms of Service', 'Warunki korzystania')}</a>
